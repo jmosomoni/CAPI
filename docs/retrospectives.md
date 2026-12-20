@@ -1,7 +1,5 @@
 # Rétrospective
 
-> Usage de l'IA : rédigé avec l'aide de l'IA (Claude), avec l'autorisation de l'enseignant. Voir AI_LOG.md.
-
 ## Partie B : rétrospective de fin de projet (séance 4, 3 questions)
 
 ### 1. Estimation et réalité (3 US)
