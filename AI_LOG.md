@@ -62,8 +62,15 @@ Fichier d'instructions pour agent versionné (`CLAUDE.md`, `AGENTS.md`...) : non
 - **Ce que nous avons vérifié** : vérifications faites par l'IA (Claude) : les 10 tests relancés et réussis, une partie complète jouée en règle médiane, les dates et heures comparées avec les commits, le run de CI rouge ouvert. La PR #1 et le run vert n'ont pas pu être ouverts.
 - **Ce que nous avons changé ou rejeté, et pourquoi** : vocabulaire simplifié ; graphiques enlevés du rapport pour garder des tableaux simples.
 
+### 2026-12-20 : export, carte café, reprise, dossier src et documentation (US-09, US-10, US-11)
+
+- **Demande (résumé fidèle)** : ajouter ce qui manque pour le rendu final : export JSON, sauvegarde café, reprise, code dans `src/`, documentation par la CI, README, partie A de la rétrospective, et mettre le rapport à jour.
+- **Résultat** : accepté tel quel
+- **Ce que nous avons vérifié** : vérifications faites par l'IA (Claude) : 18 tests réussis, une partie jouée avec pause café, reprise et export, les commandes du README lancées dans un clone neuf.
+- **Ce que nous avons changé ou rejeté, et pourquoi** : rien.
+
 ## Bilan
 
-- Nombre d'entrées et de propositions rejetées ou corrigées : 7 entrées, 4 corrigées (US-01, US-04, CI, documents), 0 rejetée en entier.
-- Tâches où l'IA a fait gagner du temps : saisie des joueurs, lecture du JSON, CI, règles de vote, rédaction des documents.
+- Nombre d'entrées et de propositions rejetées ou corrigées : 8 entrées, 4 corrigées (US-01, US-04, CI, documents), 0 rejetée en entier.
+- Tâches où l'IA a fait gagner du temps : saisie des joueurs, lecture du JSON, CI, règles de vote, export et sauvegarde, rédaction des documents.
 - Tâches où l'IA a fait perdre du temps : relire du code que je n'avais pas écrit, corriger le vote en double (US-04).
