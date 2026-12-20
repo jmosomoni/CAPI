@@ -2,7 +2,7 @@
 
 - **Date** : décision du 22/11/2026 (séance 2 ; arrondi déjà choisi en séance 1), rédigée en séance 4
 - **Statut** : acceptée
-- **Auteurs** : Jason Mosomoni (travail solo)
+- **Auteurs** : Jason Mosomoni, Victor Charreyron
 - **Liens** : US-05, US-06, US-07 ; CA-07.1, CA-07.3, CA-07.4 ; lignes 6, 7 et 8 de la table de décision (`rendus/R2.md`) ; PR #1
 
 ## Contexte
