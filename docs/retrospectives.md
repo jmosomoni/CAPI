@@ -39,7 +39,7 @@ Travail solo : pas de mise en commun.
 
 Je n'ai pas noté mon temps US par US, et j'ai fait les trois ensemble. Le seul temps que je peux prouver vient des commits du 22/11 : 26 minutes entre les tests (`d5f6bbb`, 19 h 59) et le code des règles (`bbc76e2`, 20 h 25), pour 10 points. La CI a été ajoutée pendant ce temps. L'écriture de la table de décision et des tests n'est pas comptée. La prochaine fois, je noterai le temps de chaque US.
 
-Conclusion sur l'estimation en difficulté (2 lignes) : les points aident à voir quelle US est plus dure qu'une autre, mais ils ne donnent pas un temps. Pour US-05, j'ai mis trop de points, et comme j'ai voté seul, personne ne me l'a fait remarquer.
+Conclusion sur l'estimation en difficulté (2 lignes) : les points aident à voir quelle US est plus dure qu'une autre, mais ils ne donnent pas un temps. Pour US-05, j'ai mis trop de points.
 
 ### 2. Une pratique
 
