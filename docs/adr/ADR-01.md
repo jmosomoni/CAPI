@@ -8,7 +8,7 @@
 
 ## Contexte
 
-Je suis seul sur le projet et j'ai 4 séances de 2 h. Il me faut un langage rapide à écrire, et je veux pouvoir tester les règles de vote sans jouer toute une partie.
+Il me faut un langage rapide à écrire, et je veux pouvoir tester les règles de vote sans jouer toute une partie.
 
 ## Options envisagées
 
