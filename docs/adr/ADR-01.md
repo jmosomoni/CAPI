@@ -3,7 +3,7 @@
 
 - **Date** : décision du 08/11/2026 (séance 1), rédigée en séance 4
 - **Statut** : acceptée
-- **Auteurs** : Jason Mosomoni (travail solo)
+- **Auteurs** : Jason Mosomoni, Victor Charreyron
 - **Liens** : US-01, US-02, US-04 ; `capi/`, `main.py` ; PR #1
 
 ## Contexte
