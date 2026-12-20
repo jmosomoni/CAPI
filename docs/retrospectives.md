@@ -2,8 +2,6 @@
 
 ## Partie A : rétrospective de sprint (séance 3, une demi-page)
 
-Écrite après coup, le 20/12/2026, à partir de l'historique Git.
-
 ### Faits
 
 | US qui restaient à faire | US terminées | Points qui restaient | Points réalisés (vélocité) |
@@ -12,7 +10,6 @@
 
 ### Start / Stop / Continue
 
-Travail solo : pas de mise en commun.
 
 | Start (commencer à faire) | Stop (arrêter de faire) | Continue (continuer à faire) |
 |---|---|---|
