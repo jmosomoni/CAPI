@@ -55,8 +55,15 @@ Fichier d'instructions pour agent versionné (`CLAUDE.md`, `AGENTS.md`...) : non
 - **Ce que nous avons vérifié** : les 10 tests passent sans modification du fichier de tests ; partie complète jouée en règle médiane ; CI verte sur la PR #1.
 - **Ce que nous avons changé ou rejeté, et pourquoi** : `tests/test_regles.py` avait été modifié par erreur en local ; je l'ai remis dans l'état du commit rouge avant le commit du moteur.
 
-## Bilan (à compléter en séance 4, 3 lignes)
+### 2026-12-20 : ADR, rétrospective finale et rapport
 
-- Nombre d'entrées et de propositions rejetées ou corrigées :
-- Tâches où l'IA a fait gagner du temps :
-- Tâches où l'IA a fait perdre du temps :
+- **Demande (résumé fidèle)** : rédiger les deux ADR, la rétrospective et le rapport à partir du dépôt, avec des mots simples. Usage autorisé par l'enseignant par mail.
+- **Résultat** : modifié
+- **Ce que nous avons vérifié** : vérifications faites par l'IA (Claude) : les 10 tests relancés et réussis, une partie complète jouée en règle médiane, les dates et heures comparées avec les commits, le run de CI rouge ouvert. La PR #1 et le run vert n'ont pas pu être ouverts.
+- **Ce que nous avons changé ou rejeté, et pourquoi** : vocabulaire simplifié ; graphiques enlevés du rapport pour garder des tableaux simples.
+
+## Bilan
+
+- Nombre d'entrées et de propositions rejetées ou corrigées : 7 entrées, 4 corrigées (US-01, US-04, CI, documents), 0 rejetée en entier.
+- Tâches où l'IA a fait gagner du temps : saisie des joueurs, lecture du JSON, CI, règles de vote, rédaction des documents.
+- Tâches où l'IA a fait perdre du temps : relire du code que je n'avais pas écrit, corriger le vote en double (US-04).
