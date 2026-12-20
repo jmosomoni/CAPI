@@ -1,5 +1,4 @@
-# Usage de l'IA : code écrit avec l'aide de l'IA (Claude), avec l'autorisation de l'enseignant. Voir AI_LOG.md.
-"""Partie, joueurs et votes (US-01, US-04), tours de vote (US-05 à US-08). Aucune entrée/sortie console ici."""
+"""Partie, joueurs et votes (US-01, US-04), tours de vote (US-05 à US-08), pause café (US-09). Aucune entrée/sortie console ici."""
 from dataclasses import dataclass, field
 
 from capi.backlog import Backlog, Fonctionnalite
@@ -24,13 +23,19 @@ class Partie:
     joueurs: list[Joueur]
     backlog: Backlog
     regle: str = "strict"
-    index_courant: int = 0
     tour: int = 1
+    index_courant: int = field(default=0, init=False)
     _votes: dict[str, str] = field(default_factory=dict)
 
     def __post_init__(self):
         if self.regle not in REGLES:
             raise SaisieInvalide(f"Règle inconnue : {self.regle}")
+        self._passer_les_estimees()
+
+    def _passer_les_estimees(self) -> None:
+        """Avance jusqu'à la première fonctionnalité pas encore estimée (CU-01, étape 3)."""
+        while not self.est_terminee() and self.backlog.fonctionnalites[self.index_courant].estimation is not None:
+            self.index_courant += 1
 
     @property
     def fonctionnalite_courante(self) -> Fonctionnalite | None:
@@ -60,6 +65,10 @@ class Partie:
             raise SaisieInvalide("Tous les joueurs n'ont pas encore voté.")
         return {j.pseudo: self._votes[j.pseudo] for j in self.joueurs}
 
+    def pause_cafe(self) -> bool:
+        """Vrai si tous les joueurs ont joué la carte café pendant ce tour."""
+        return all(carte == "cafe" for carte in self.reveler().values())
+
     def nouveau_tour(self) -> None:
         self._votes.clear()
 
@@ -72,7 +81,7 @@ class Partie:
         resultat = evaluer_votes(list(self.reveler().values()), self.regle, self.tour)
         if resultat.valide:
             self.fonctionnalite_courante.estimation = resultat.valeur
-            self.index_courant += 1
+            self._passer_les_estimees()
             self.tour = 1
         else:
             self.tour += 1

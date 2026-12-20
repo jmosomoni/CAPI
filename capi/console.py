@@ -1,13 +1,14 @@
-# Usage de l'IA : code écrit avec l'aide de l'IA (Claude), avec l'autorisation de l'enseignant. Voir AI_LOG.md.
-"""Interface console. Elle appelle la logique de capi.partie / capi.backlog / capi.regles, sans en contenir."""
+"""Interface console. Elle appelle la logique de capi.partie / capi.backlog / capi.regles / capi.sauvegarde, sans en contenir."""
 import getpass
 import sys
 
 from capi.backlog import BacklogInvalide, charger_backlog
 from capi.partie import CARTES, Partie, SaisieInvalide, creer_joueurs, valider_nb_joueurs
 from capi.regles import REGLES
+from capi.sauvegarde import exporter, reprendre, sauvegarder
 
 CHEMIN_PAR_DEFAUT = "exemples/backlog-bibliotheque.json"
+DOSSIER_PARTIES = "parties"  # exports et sauvegardes
 
 
 def demander_nb_joueurs() -> int:
@@ -68,16 +69,57 @@ def tour_de_vote(partie: Partie) -> None:
         print(f"  {pseudo:<15} {carte}")
 
 
+def demander_reprise() -> bool:
+    while True:
+        choix = input("Nouvelle partie (n) ou reprendre une sauvegarde (r) ? [n] : ").strip().lower()
+        if choix in ("", "n", "r"):
+            return choix == "r"
+        print("  -> Répondez n ou r.")
+
+
+def demander_sauvegarde(chemin: str | None) -> Partie:
+    while True:
+        if chemin is None:
+            chemin = input("Fichier de sauvegarde JSON : ").strip()
+        try:
+            return reprendre(chemin)
+        except BacklogInvalide as e:
+            print(f"  -> {e}")
+            chemin = None
+
+
+def ecrire_fichier(ecrire, partie: Partie):
+    """Écrit l'export ou la sauvegarde ; si le dossier ne marche pas, en demande un autre."""
+    dossier = DOSSIER_PARTIES
+    while True:
+        try:
+            return ecrire(partie, dossier)
+        except OSError as e:
+            print(f"  -> Écriture impossible dans {dossier} ({e.strerror}).")
+            dossier = input("Autre dossier : ").strip() or DOSSIER_PARTIES
+
+
+def preparer_partie(argv: list[str]) -> Partie:
+    if argv and argv[0] == "--reprendre":
+        return demander_sauvegarde(argv[1] if len(argv) > 1 else None)
+    if not argv and demander_reprise():
+        return demander_sauvegarde(None)
+    joueurs = demander_joueurs()
+    regle = demander_regle()
+    return Partie(joueurs, demander_backlog(argv[0] if argv else None), regle)
+
+
 def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     print("=== CAPI : planning poker ===\n")
-    joueurs = demander_joueurs()
-    regle = demander_regle()
-    backlog = demander_backlog(argv[0] if argv else None)
-    partie = Partie(joueurs, backlog, regle)
+    partie = preparer_partie(argv)
+    fonctionnalites = partie.backlog.fonctionnalites
 
-    print(f"\nProjet : {backlog.projet} ({len(backlog.fonctionnalites)} fonctionnalités)")
-    print(f"Joueurs : {', '.join(j.pseudo for j in joueurs)} ; règle : {regle}")
+    print(f"\nProjet : {partie.backlog.projet} ({len(fonctionnalites)} fonctionnalités)")
+    print(f"Joueurs : {', '.join(j.pseudo for j in partie.joueurs)} ; règle : {partie.regle}")
+    deja = sum(f.estimation is not None for f in fonctionnalites)
+    if deja:
+        print(f"Déjà estimées : {deja}")
 
     while not partie.est_terminee():
         f = partie.fonctionnalite_courante
@@ -85,6 +127,11 @@ def main(argv: list[str] | None = None) -> int:
         if partie.tour == 1:
             print("(Premier tour : il faut l'unanimité.)")
         tour_de_vote(partie)
+        if partie.pause_cafe():
+            chemin = ecrire_fichier(sauvegarder, partie)
+            print(f"\n=> Pause café ! Partie sauvegardée dans {chemin}")
+            print(f"Pour la reprendre : python3 main.py --reprendre {chemin}")
+            return 0
         resultat = partie.cloturer_tour()
         if resultat.valide:
             print(f"\n=> Validé : {f.id} estimée à {resultat.valeur}.")
@@ -92,7 +139,7 @@ def main(argv: list[str] | None = None) -> int:
             print("\n=> Pas d'accord : les joueurs aux votes extrêmes s'expliquent, puis on revote.")
 
     print("\n=== Toutes les fonctionnalités sont estimées ===")
-    for f in backlog.fonctionnalites:
+    for f in fonctionnalites:
         print(f"  [{f.id}] {f.titre} : {f.estimation}")
-    print("\n(L'export JSON et la carte café arrivent dans un prochain sprint.)")
+    print(f"\nBacklog estimé exporté dans {ecrire_fichier(exporter, partie)}")
     return 0
